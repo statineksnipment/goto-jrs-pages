@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JRS直播 | 稳定入口与观赛指引</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(135deg, #f5fafc 0%, #e2f0f2 100%);
+      color: #1f2e3a;
+      line-height: 1.6;
+      padding: 1.2rem;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* hero */
+    .hero {
+      margin: 2rem 0 2.5rem;
+      padding: 1.5rem 1.8rem;
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(4px);
+      border-radius: 28px;
+      box-shadow: 0 8px 24px rgba(0, 68, 70, 0.06);
+      border: 1px solid rgba(45, 150, 140, 0.15);
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 450;
+      letter-spacing: -0.01em;
+      color: #15635c;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero .tagline {
+      font-size: 1.1rem;
+      color: #2f6b65;
+      border-left: 5px solid #3fa39a;
+      padding-left: 1.1rem;
+      margin: 1rem 0 1.2rem;
+      font-weight: 350;
+    }
+
+    /* 卡片网格 */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2.5rem 0;
+    }
+
+    .card {
+      background: #ffffffda;
+      backdrop-filter: blur(2px);
+      border-radius: 24px;
+      padding: 1.6rem 1.3rem;
+      box-shadow: 0 4px 16px rgba(50, 130, 120, 0.07);
+      border: 1px solid #c7e4e0;
+      transition: transform 0.2s ease, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(35, 120, 110, 0.10);
+      border-color: #89cdc3;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 450;
+      color: #1b776e;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .card h3::before {
+      content: "•";
+      color: #2c9c90;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #314a48;
+    }
+
+    /* 承接段落 */
+    .intro-block {
+      background: #ffffffd9;
+      backdrop-filter: blur(2px);
+      border-radius: 26px;
+      padding: 1.8rem 2rem;
+      margin: 2.2rem 0;
+      border: 1px solid #b7dbd4;
+      box-shadow: 0 6px 14px rgba(30, 90, 82, 0.04);
+    }
+
+    .intro-block p {
+      margin-bottom: 1rem;
+    }
+
+    .intro-block .emph-link {
+      color: #1b7e73;
+      font-weight: 450;
+      text-decoration: none;
+      border-bottom: 2px solid #55b2a7;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .intro-block .emph-link:hover {
+      border-bottom-color: #0f5d54;
+      color: #0b554b;
+    }
+
+    /* 场景小段 */
+    .scene-box {
+      background: #d4ece8b3;
+      backdrop-filter: blur(2px);
+      border-radius: 22px;
+      padding: 1.4rem 1.8rem;
+      margin: 1.8rem 0 2.5rem;
+      border-left: 8px solid #3ca89d;
+    }
+
+    .scene-box p {
+      color: #1a4340;
+      font-size: 0.98rem;
+    }
+
+    .scene-box strong {
+      color: #125a51;
+      font-weight: 500;
+    }
+
+    /* 温和结尾 */
+    .gentle-footer {
+      margin: 3rem 0 1.2rem;
+      padding: 1.6rem 1.8rem;
+      text-align: center;
+      background: transparent;
+      border-top: 2px solid #b1d5cf;
+    }
+
+    .gentle-footer p {
+      color: #30645e;
+      font-size: 0.95rem;
+    }
+
+    .gentle-footer .small-note {
+      display: block;
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+      color: #5d7f79;
+    }
+
+    /* 一个简单的faq摘要 */
+    .faq-mini {
+      margin: 2.2rem 0;
+      padding: 1rem 1.5rem;
+      background: #f2faf9b3;
+      border-radius: 30px;
+      border: 1px solid #b2d6d0;
+    }
+
+    .faq-mini details {
+      margin: 0.6rem 0;
+      color: #1e5d55;
+    }
+
+    .faq-mini summary {
+      font-weight: 430;
+      cursor: pointer;
+      color: #216f65;
+      padding: 0.2rem 0;
+    }
+
+    .faq-mini details p {
+      margin: 0.5rem 0 0.2rem 1rem;
+      font-size: 0.93rem;
+      color: #2f5b55;
+    }
+
+    /* 响应式 */
+    @media (max-width: 600px) {
+      body {
+        padding: 0.9rem;
+      }
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+      .hero .tagline {
+        font-size: 1rem;
+      }
+      .grid-cards {
+        gap: 1rem;
+        grid-template-columns: 1fr 1fr;
+      }
+      .intro-block {
+        padding: 1.3rem;
+      }
+      .scene-box {
+        padding: 1.2rem;
+      }
+      .faq-mini {
+        padding: 0.8rem 1rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .grid-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- hero 开场短句 -->
+  <div class="hero">
+    <h1>在纷杂中，找一个稳定的入口。</h1>
+    <div class="tagline">许多页面来去不定，但总有一条路径值得记住。<br>我们整理了关于 JRS直播 的一些说明。</div>
+  </div>
+
+  <!-- 承接段落：从稳定入口与页面说明的角度展开 -->
+  <div class="intro-block">
+    <p>
+      当习惯的地址失效，或是页面加载变得磕绊，多数人开始寻找下一个可靠的起点。<br>
+      这个介绍页不是为了替代什么，而是希望在你需要的时候，提供一个经过验证的线索。
+    </p>
+    <p>
+      如果你正在寻找一个持续可用的位置，不妨将 <a href="https://goto-jrs.com" class="emph-link">JRS直播</a> 作为参照点。它不是一个复杂的平台，而是一个可以直接到达的网页，省去反复搜索的麻烦。
+    </p>
+    <p>
+      下面列出几点常见的感受和特点，方便你快速了解。
+    </p>
+  </div>
+
+  <!-- 特点列表：网格卡片 -->
+  <div class="grid-cards">
+    <div class="card">
+      <h3>稳定指向</h3>
+      <p>页面结构轻量，跳转清晰，减少中途失效的可能。适合作为长期保存的入口。</p>
+    </div>
+    <div class="card">
+      <h3>直接呈现</h3>
+      <p>没有层层嵌套，打开后即可看到主要内容，不需要额外注册或关注。</p>
+    </div>
+    <div class="card">
+      <h3>低门槛</h3>
+      <p>不要求特定客户端，常见浏览器即可正常显示，移动端同样友好。</p>
+    </div>
+    <div class="card">
+      <h3>日常陪伴</h3>
+      <p>许多用户将其视为一个安静的背景页面，需要时随时打开，没有干扰。</p>
+    </div>
+  </div>
+
+  <!-- 场景/使用感受 -->
+  <div class="scene-box">
+    <p><strong>一个小场景：</strong>周末晚上想找个直播页面，打开收藏夹却发现好几个链接都失效了。这时候你或许会想起那个一直没变过的地址——<a href="https://goto-jrs.com" style="color: #0d665b; text-decoration: underline; text-underline-offset: 3px;">JRS直播</a>，它还在那里，页面依旧简洁，加载也流畅。</p>
+    <p style="margin-top: 0.6rem;">有时候不需要太多功能，一个稳定的入口本身就提供了安心感。</p>
+  </div>
+
+  <!-- FAQ 摘要 温和 -->
+  <div class="faq-mini">
+    <details>
+      <summary>这个地址一直都能用吗？</summary>
+      <p>目前保持稳定，但网络环境可能会影响访问。建议在常用设备上保存，必要时可稍后再试。</p>
+    </details>
+    <details>
+      <summary>需要安装什么吗？</summary>
+      <p>不需要。直接通过浏览器打开即可，页面本身不依赖额外插件或软件。</p>
+    </details>
+    <details>
+      <summary>和其他同类页面有什么区别？</summary>
+      <p>主要区别在于它的直接性——没有多余跳转，打开后即可看到内容。适合喜欢简单流程的人。</p>
+    </details>
+  </div>
+
+  <!-- 温和结尾 -->
+  <div class="gentle-footer">
+    <p>希望这个小小的介绍能帮你省下一些寻找的时间。</p>
+    <p style="margin-top: 0.4rem;">如果你愿意，可以把 <a href="https://goto-jrs.com" style="color: #16685e; text-decoration: none; border-bottom: 1px dashed #479d92; padding-bottom: 1px;">JRS直播</a> 放在书签里，下次需要时就能直接找到。</p>
+    <span class="small-note">没有催促，没有诱导，只是一个安静的页面和它背后的稳定路径。</span>
+  </div>
+
+</div>
+</body>
+</html>
